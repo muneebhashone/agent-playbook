@@ -7,3 +7,5 @@ export const contentType = "image/png";
 export default function Image() {
   return renderSocialCard();
 }
+
+export const dynamic = "force-static";
