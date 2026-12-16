@@ -1,18 +1,20 @@
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
-import { IBM_Plex_Sans, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import { SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from "@/content/site";
 import "./globals.css";
 
-const body = IBM_Plex_Sans({
+// Font files live in the repo so builds do not depend on Google Fonts.
+const body = localFont({
   variable: "--font-body",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  src: "./fonts/ibm-plex-sans-latin.woff2",
+  weight: "400 600",
 });
 
-const mono = JetBrains_Mono({
+const mono = localFont({
   variable: "--font-code",
-  subsets: ["latin"],
+  src: "./fonts/jetbrains-mono-latin.woff2",
+  weight: "100 800",
 });
 
 export const metadata: Metadata = {
