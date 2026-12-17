@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Analytics } from "@vercel/analytics/next";
 import localFont from "next/font/local";
 import { SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from "@/content/site";
 import "./globals.css";
@@ -41,7 +40,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className={`${body.variable} ${mono.variable} antialiased`}>
       <body>
         {children}
-        <Analytics />
       </body>
     </html>
   );
